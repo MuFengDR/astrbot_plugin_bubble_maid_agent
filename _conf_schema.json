@@ -1,0 +1,33 @@
+{
+  "enabled": {
+    "description": "启用泡泡代理女仆系统",
+    "hint": "总开关。女仆人设创建、从 AstrBot 导入、系统/插件/MCP 工具无重叠分工、提示词及工作记录查看，请点击插件卡片进入详情页打开「泡泡代理女仆管理台」WebUI。",
+    "obvious_hint": true,
+    "type": "bool",
+    "default": true
+  },
+  "hide_native_tools": {
+    "description": "隐藏大小姐原生工具（纯净角色扮演）",
+    "hint": "开启后，主对话模型（大小姐）仅保留 call_maid 调度工具（及在 WebUI 中指定保留的少量工具），所有复杂工具交由后台女仆执行。",
+    "type": "bool",
+    "default": true
+  },
+  "virtual_session_enabled": {
+    "description": "启用女仆虚拟工作间",
+    "hint": "开启后，女仆在隔离的虚拟会话中调用工具并捕获异步推送结果，确认无误后再交由大小姐统一转述。",
+    "type": "bool",
+    "default": true
+  },
+  "maid_trace_auto_send": {
+    "description": "自动发送女仆工作记录（QQ 合并转发）",
+    "hint": "开启后，女仆完成首次交付时自动发送合并转发工作记录；详细展示项与历史记录查看器可在 WebUI「泡泡代理女仆管理台」中使用。",
+    "type": "bool",
+    "default": true
+  },
+  "log_raw_llm_io": {
+    "description": "调试：记录完整 LLM 请求/响应日志",
+    "hint": "仅排障时开启。开启后会在控制台 debug 日志打印完整 prompt 与上下文。",
+    "type": "bool",
+    "default": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "display_name": "泡泡代理女仆",
+    "description": "Mistress & Maid Corps standalone subagent orchestration with dedicated WebUI, builtin/plugin/MCP tool assignment, virtual workspace, and live trace viewer."
+  },
+  "views": {
+    "console": {
+      "title": "泡泡代理女仆 Console",
+      "description": "Manage standalone maid personas, non-overlapping system/plugin/MCP tools, global policies, and live trace records."
+    }
+  },
+  "pages": {
+    "console": {
+      "title": "泡泡代理女仆 Console",
+      "description": "Manage standalone maid personas, non-overlapping system/plugin/MCP tools, global policies, and live trace records."
+    }
+  }
+}

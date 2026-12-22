@@ -1,0 +1,12 @@
+name: astrbot_plugin_maid_agent
+version: "2.0.0"
+description: "大小姐+女仆团独立子代理编排系统：自带可视化 WebUI 管理台，独立维护女仆人设与系统/插件/MCP工具无重叠分工，支持虚拟工作间与实时工作记录追踪。"
+author: "MuFengDR"
+repo: "https://github.com/Kalospacer/astrbot_plugin_maid_agent"
+display_name: "泡泡代理女仆"
+astrbot_version: ">=4.20.0"
+pages:
+  - name: console
+    target: plugin_page
+    title: "泡泡代理女仆管理台"
+    description: "独立管理女仆人设、系统/插件/MCP 工具分工、全局策略及实时工作记录（Trace）查看器"

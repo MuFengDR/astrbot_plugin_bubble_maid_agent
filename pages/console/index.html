@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>泡泡代理女仆管理台</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="topbar__brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3z" />
+              <path d="M5 19h14" />
+            </svg>
+          </div>
+          <div>
+            <div class="topbar__title-row">
+              <h1 class="topbar__title">泡泡代理女仆管理台</h1>
+              <span id="systemStatusBadge" class="status-pill status-pill--ok">运行中</span>
+            </div>
+            <p class="topbar__subtitle">独立人设编排 · 系统/插件/MCP 工具无重叠分工 · 虚拟工作间追踪</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" role="tablist" aria-label="主导航">
+          <button type="button" class="nav-tab is-active" data-tab="maids">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>女仆团编排</span>
+            <span id="navMaidsCount" class="nav-tab__badge">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="matrix">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>工具分工矩阵</span>
+            <span id="navOverlapBadge" class="nav-tab__badge" hidden>0 重合</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>大小姐与全局策略</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="monitor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>实时监控与工作记录</span>
+            <span id="navActiveTaskBadge" class="nav-tab__badge nav-tab__badge--live" hidden>0</span>
+          </button>
+        </nav>
+
+        <div class="topbar__actions">
+          <button id="btnRefreshAll" type="button" class="btn btn--ghost btn--sm" title="重新同步工具与配置">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>刷新</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-area">
+        <div class="loading-screen" id="loadingScreen">
+          <div class="spinner"></div>
+          <p>正在连接泡泡代理女仆管理台...</p>
+        </div>
+
+        <!-- TAB 1: 女仆团编排 -->
+        <section id="tab-maids" class="tab-view" hidden>
+          <div class="maids-layout">
+            <aside class="maids-sidebar surface-card">
+              <div class="sidebar-header">
+                <div>
+                  <h2 class="section-title">女仆名册</h2>
+                  <p class="section-hint">独立存储，无需开启 AstrBot 子代理</p>
+                </div>
+                <div class="sidebar-header__btns">
+                  <button id="btnOpenImportModal" type="button" class="btn btn--secondary btn--sm" title="手动从 AstrBot 现有人设导入">
+                    导入人设
+                  </button>
+                  <button id="btnCreateMaid" type="button" class="btn btn--primary btn--sm">
+                    + 新建
+                  </button>
+                </div>
+              </div>
+              <div id="maidRosterList" class="roster-list"></div>
+            </aside>
+
+            <div id="maidEditorContainer" class="maids-editor surface-card"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: 工具分工矩阵 -->
+        <section id="tab-matrix" class="tab-view" hidden>
+          <div id="matrixContainer" class="matrix-wrapper"></div>
+        </section>
+
+        <!-- TAB 3: 大小姐与全局策略 -->
+        <section id="tab-settings" class="tab-view" hidden>
+          <div id="settingsContainer" class="settings-wrapper"></div>
+        </section>
+
+        <!-- TAB 4: 实时监控与工作记录 -->
+        <section id="tab-monitor" class="tab-view" hidden>
+          <div id="monitorContainer" class="monitor-wrapper"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modalBackdrop" class="modal-backdrop" hidden>
+      <div id="modalDialog" class="modal-dialog" role="dialog" aria-modal="true"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
