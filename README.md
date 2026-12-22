@@ -24,7 +24,7 @@
 
 ## 🚀 快速开始
 
-1. 安装并启用 `astrbot_plugin_maid_agent`（支持 AstrBot `>= 4.20.0`，完整兼容 `v4.26+` 新版插件视图架构）。
+1. 安装并启用 `astrbot_plugin_bubble_maid_agent`（安装目录为 `data/plugins/astrbot_plugin_bubble_maid_agent/`，支持 AstrBot `>= 4.20.0`，完整兼容 `v4.26+` 新版插件视图架构）。
 2. 在 AstrBot 管理后台左侧菜单（或插件卡片入口）打开 **「泡泡代理女仆管理台」**。
 3. 在 **「女仆团编排」** 页面点击 **「新建女仆」**（或点击 **「从 AstrBot 人设导入」** 手动导入现有人设）：
    - 填写女仆 ID（英文标识，如 `researcher`、`coder`）、显示昵称、职责简介（会展示给大小姐以便按专长派活）与系统提示词；
@@ -51,8 +51,8 @@
 
 所有女仆人设、工具分工、全局策略与虚拟工作间 Session 均独立保存在插件数据目录下，不污染 AstrBot 主配置与主对话库：
 
-- 女仆团与策略配置：`data/plugin_data/astrbot_plugin_maid_agent/maid_store.json`
-- 虚拟工作间会话记录：`data/plugin_data/astrbot_plugin_maid_agent/sessions/`
+- 女仆团与策略配置：`data/plugin_data/astrbot_plugin_bubble_maid_agent/maid_store.json`
+- 虚拟工作间会话记录：`data/plugin_data/astrbot_plugin_bubble_maid_agent/sessions/`
 
 ---
 
@@ -60,4 +60,3 @@
 
 - **许可证**: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - **作者**: MuFengDR
-# astrbot_plugin_bubble_maid_agent
